@@ -1,0 +1,216 @@
+/* ==========================================================================
+   EVENTRA — Global Styles & Luxury Design System
+   Enhanced for high legibility, WCAG AA contrast, and editorial luxury.
+   ========================================================================== */
+
+@import "tailwindcss";
+
+@import './design-tokens.css';
+
+/* ── Tailwind Theme Extensions ─────────────────────────────────────────── */
+@theme {
+  --color-navy: #20243B;
+  --color-navy-dark: #181B2E;
+  --color-navy-light: #2A2F4C;
+  --color-gold: #B79B73;
+  --color-gold-light: #D4BA97;
+  --color-gold-dark: #8F7249;
+  --color-ivory: #F8F5F0;
+  --color-rose: #E9B8A8;
+  --color-soft-gold: #F3E5D3;
+  --color-border-warm: #E8D4BE;
+  --color-eventra-text: #292B35;
+  --color-eventra-muted: #5E5B66;
+  --color-success: #27845C;
+  --color-error: #D94040;
+
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --shadow-card: 0 4px 16px rgba(32, 36, 59, 0.06);
+  --shadow-elevated: 0 10px 30px rgba(32, 36, 59, 0.1);
+  --shadow-gold: 0 4px 14px rgba(183, 155, 115, 0.25);
+}
+
+/* ── Base Reset & Setup ────────────────────────────────────────────────── */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--color-eventra-text);
+    background-color: var(--color-ivory);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ── Luxury Typography ─────────────────────────────────────────────────── */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.22;
+    color: var(--color-navy);
+    letter-spacing: -0.01em;
+  }
+
+  h1 { font-size: clamp(2.25rem, 4vw, 3.75rem); }
+  h2 { font-size: clamp(1.85rem, 2.8vw, 2.75rem); }
+  h3 { font-size: clamp(1.25rem, 1.8vw, 1.75rem); }
+
+  p {
+    margin-bottom: 1rem;
+    line-height: 1.75;
+  }
+}
+
+/* ── Admin Portal High Contrast Enforcements ────────────────────────────── */
+.admin-scope h1,
+.admin-scope h2,
+.admin-scope h3,
+.admin-scope h4,
+.admin-scope h5,
+.admin-scope h6 {
+  color: #FFFFFF;
+}
+
+/* ── Focus Accessibility ───────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* ── Global Layout Containers ──────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* ── Editorial Utility Classes ─────────────────────────────────────────── */
+.gold-italic {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-gold);
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold-dark);
+  display: inline-block;
+  margin-bottom: 0.75rem;
+}
+
+.text-muted {
+  color: var(--color-eventra-muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Luxury Buttons ────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 1.75rem;
+  border-radius: 9999px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 220ms cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #D4B07B 0%, #B79B73 100%);
+  color: #0F1220;
+  border-color: #C5A265;
+  box-shadow: 0 4px 16px rgba(183, 155, 115, 0.35);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #E2CCA1 0%, #C5A265 100%);
+  color: #0F1220;
+  box-shadow: 0 6px 22px rgba(183, 155, 115, 0.5);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: var(--color-navy);
+  color: #FFFFFF;
+  border-color: var(--color-navy-light);
+  box-shadow: 0 4px 16px rgba(24, 27, 46, 0.25);
+}
+
+.btn-secondary:hover {
+  background-color: #242942;
+  color: #FFFFFF;
+  box-shadow: 0 6px 20px rgba(24, 27, 46, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-navy);
+  border: 1.5px solid var(--color-gold);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-navy);
+  color: #FFFFFF;
+  border-color: var(--color-navy);
+  transform: translateY(-1px);
+}
+.price-text {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: normal;
+}

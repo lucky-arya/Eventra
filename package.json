@@ -1,0 +1,25 @@
+{
+  "name": "eventra-workspace",
+  "version": "1.0.0",
+  "description": "EVENTRA — Celebrations Made Simple (Ghaziabad, UP, India)",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "preview": "npm --prefix frontend run preview",
+    "api": "php -S localhost:8000 backend/router.php",
+    "db:verify": "php database/verify_db.php",
+    "db:migrate": "php database/verify_db.php --migrate",
+    "test:api": "php database/test_api_suite.php"
+  },
+  "keywords": [
+    "event-services",
+    "ghaziabad",
+    "luxury-editorial",
+    "react",
+    "php",
+    "mysql"
+  ],
+  "author": "EVENTRA Team",
+  "license": "UNLICENSED"
+}

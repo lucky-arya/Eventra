@@ -1,0 +1,42 @@
+# EVENTRA — Secure Uploads Directory Configuration
+# Prevent direct script execution within the uploads folder on Apache shared hosting
+
+# 1. Turn off PHP engine
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php8.c>
+    php_flag engine off
+</IfModule>
+
+# 2. Remove script handlers so files are never executed as scripts
+RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8 .phps .pht .pl .py .cgi .sh
+SetHandler default-handler
+
+# 3. Disable directory browsing and CGI execution
+Options -Indexes -ExecCGI
+
+# 4. Deny access to hidden files and non-media extensions
+<FilesMatch "(^\.|\.(php[0-9]?|phtml|pl|py|cgi|sh|bash|exe|bat|cmd|env|sql|log|ini|conf))$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# 5. Allow access strictly to safe media extensions
+<FilesMatch "\.(jpe?g|png|gif|webp|svg|mp4|webm|pdf)$">
+    <IfModule mod_authz_core.c>
+        Require all granted
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Allow from all
+    </IfModule>
+</FilesMatch>
